@@ -1,0 +1,583 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankardev Vidya Niketan, Charaibahi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'school-blue': '#1e3a8a',
+                        'school-maroon': '#7c2d12',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(124, 45, 18, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="%23f3f4f6"/><rect x="100" y="200" width="300" height="400" fill="%23e5e7eb" rx="10"/><rect x="450" y="150" width="350" height="500" fill="%23d1d5db" rx="10"/><rect x="850" y="250" width="250" height="350" fill="%23e5e7eb" rx="10"/><circle cx="250" cy="100" r="30" fill="%23fbbf24"/><path d="M200 650 Q600 550 1000 650" stroke="%2310b981" stroke-width="4" fill="none"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .gallery-item {
+            background: linear-gradient(45deg, #f3f4f6, #e5e7eb);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .achievement-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .nav-active {
+            background-color: #1e3a8a !important;
+            color: white !important;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-school-blue to-school-maroon rounded-full flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-playfair text-2xl md:text-3xl font-bold text-school-blue">
+                            Sankardev Vidya Niketan
+                        </h1>
+                        <p class="text-school-maroon text-sm font-medium">Charaibahi</p>
+                        <div class="h-1 w-20 bg-gradient-to-r from-school-blue to-school-maroon rounded mt-1"></div>
+                    </div>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-school-blue">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-school-blue text-white sticky top-16 z-40">
+        <div class="container mx-auto px-4">
+            <ul id="navMenu" class="hidden md:flex space-x-8 py-4">
+                <li><a href="#" onclick="showSection('home')" class="nav-link hover:text-yellow-300 transition-colors px-3 py-2 rounded">
+                    <i class="fas fa-home mr-2"></i>Home</a></li>
+                <li><a href="#" onclick="showSection('about')" class="nav-link hover:text-yellow-300 transition-colors px-3 py-2 rounded">
+                    <i class="fas fa-info-circle mr-2"></i>About Us</a></li>
+                <li><a href="#" onclick="showSection('achievements')" class="nav-link hover:text-yellow-300 transition-colors px-3 py-2 rounded">
+                    <i class="fas fa-trophy mr-2"></i>Achievements</a></li>
+                <li><a href="#" onclick="showSection('results')" class="nav-link hover:text-yellow-300 transition-colors px-3 py-2 rounded">
+                    <i class="fas fa-chart-line mr-2"></i>Results</a></li>
+                <li><a href="#" onclick="showSection('fee-payment')" class="nav-link hover:text-yellow-300 transition-colors px-3 py-2 rounded">
+                    <i class="fas fa-credit-card mr-2"></i>Fee Payment</a></li>
+                <li><a href="#" onclick="showSection('contact')" class="nav-link hover:text-yellow-300 transition-colors px-3 py-2 rounded">
+                    <i class="fas fa-envelope mr-2"></i>Contact</a></li>
+            </ul>
+            <!-- Mobile Menu -->
+            <ul id="mobileNavMenu" class="md:hidden hidden space-y-2 py-4">
+                <li><a href="#" onclick="showSection('home'); toggleMobileMenu();" class="nav-link block hover:text-yellow-300 transition-colors px-3 py-2 rounded">Home</a></li>
+                <li><a href="#" onclick="showSection('about'); toggleMobileMenu();" class="nav-link block hover:text-yellow-300 transition-colors px-3 py-2 rounded">About Us</a></li>
+                <li><a href="#" onclick="showSection('achievements'); toggleMobileMenu();" class="nav-link block hover:text-yellow-300 transition-colors px-3 py-2 rounded">Achievements</a></li>
+                <li><a href="#" onclick="showSection('results'); toggleMobileMenu();" class="nav-link block hover:text-yellow-300 transition-colors px-3 py-2 rounded">Results</a></li>
+                <li><a href="#" onclick="showSection('fee-payment'); toggleMobileMenu();" class="nav-link block hover:text-yellow-300 transition-colors px-3 py-2 rounded">Fee Payment</a></li>
+                <li><a href="#" onclick="showSection('contact'); toggleMobileMenu();" class="nav-link block hover:text-yellow-300 transition-colors px-3 py-2 rounded">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <!-- Hero Section -->
+            <div class="hero-bg h-96 flex items-center justify-center text-center text-white">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="font-playfair text-4xl md:text-6xl font-bold mb-6">
+                        Welcome to Excellence
+                    </h2>
+                    <p class="text-xl md:text-2xl font-light leading-relaxed">
+                        Nurturing knowledge, discipline, and values at Sankardev Vidya Niketan, Charaibahi
+                    </p>
+                    <button class="mt-8 bg-yellow-500 hover:bg-yellow-400 text-school-blue font-semibold px-8 py-3 rounded-full transition-colors">
+                        Explore Our School
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Gallery -->
+            <div class="container mx-auto px-4 py-16">
+                <h3 class="font-playfair text-3xl md:text-4xl font-bold text-center text-school-blue mb-12">
+                    Our Campus
+                </h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="gallery-item">
+                            <div class="text-center">
+                                <i class="fas fa-building text-4xl mb-4"></i>
+                                <p class="font-medium">School Building</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Main Building</h4>
+                            <p class="text-gray-600">Our state-of-the-art academic building houses modern classrooms and facilities.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="gallery-item">
+                            <div class="text-center">
+                                <i class="fas fa-chalkboard-teacher text-4xl mb-4"></i>
+                                <p class="font-medium">Smart Classrooms</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Modern Classrooms</h4>
+                            <p class="text-gray-600">Interactive learning environments with latest educational technology.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="gallery-item">
+                            <div class="text-center">
+                                <i class="fas fa-calendar-alt text-4xl mb-4"></i>
+                                <p class="font-medium">School Events</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Cultural Events</h4>
+                            <p class="text-gray-600">Regular cultural programs and educational events for holistic development.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section section-hidden">
+            <div class="container mx-auto px-4 py-16">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="font-playfair text-4xl font-bold text-center text-school-blue mb-8">About Us</h2>
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="font-playfair text-2xl font-semibold text-school-maroon mb-4">Our Vision</h3>
+                                <p class="text-gray-700 mb-6">
+                                    At Sankardev Vidya Niketan, Charaibahi, we are committed to providing quality education that shapes young minds for a brighter future. Our institution stands as a beacon of knowledge, discipline, and moral values.
+                                </p>
+                                <h3 class="font-playfair text-2xl font-semibold text-school-maroon mb-4">Our Mission</h3>
+                                <p class="text-gray-700">
+                                    We strive to create an environment where students can excel academically while developing strong character and life skills. Our dedicated faculty works tirelessly to nurture each student's potential.
+                                </p>
+                            </div>
+                            <div class="bg-gradient-to-br from-school-blue to-school-maroon rounded-lg p-8 text-white">
+                                <h4 class="font-playfair text-xl font-semibold mb-4">Why Choose Us?</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Experienced Faculty</li>
+                                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Modern Infrastructure</li>
+                                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Holistic Development</li>
+                                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Cultural Values</li>
+                                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Academic Excellence</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="section section-hidden bg-gray-100">
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="font-playfair text-4xl font-bold text-center text-school-blue mb-12">Our Achievements</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Academic Achievements -->
+                    <div class="achievement-card bg-white rounded-xl shadow-lg p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-medal text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-playfair text-xl font-semibold text-school-blue">Academic Excellence</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                95% Pass Rate in Board Exams
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Top District Ranking
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Science Olympiad Winners
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sports Achievements -->
+                    <div class="achievement-card bg-white rounded-xl shadow-lg p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-trophy text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-playfair text-xl font-semibold text-school-blue">Sports Excellence</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Inter-School Cricket Champions
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                State Level Athletics
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Football Tournament Winners
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cultural Achievements -->
+                    <div class="achievement-card bg-white rounded-xl shadow-lg p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-music text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-playfair text-xl font-semibold text-school-blue">Cultural Excellence</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Best Cultural Program Award
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Dance Competition Winners
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                Art Exhibition Recognition
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="section section-hidden">
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="font-playfair text-4xl font-bold text-center text-school-blue mb-12">Academic Results</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="bg-gradient-to-r from-school-blue to-school-maroon text-white p-6">
+                            <h3 class="font-playfair text-2xl font-semibold">Examination Results</h3>
+                            <p class="mt-2">Download official result documents</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Class</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Download</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap font-medium">Class X</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">Board Results</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button class="bg-school-blue text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                                                    <i class="fas fa-download mr-2"></i>PDF
+                                                </button>
+                                              </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap font-medium">Class XII</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">Board Results</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button class="bg-school-blue text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                                                    <i class="fas fa-download mr-2"></i>PDF
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap font-medium">Class IX</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">Annual Results</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <button class="bg-school-blue text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                                                    <i class="fas fa-download mr-2"></i>PDF
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fee Payment Section -->
+        <section id="fee-payment" class="section section-hidden bg-gray-100">
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="font-playfair text-4xl font-bold text-center text-school-blue mb-12">Fee Payment</h2>
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-playfair text-2xl font-semibold text-school-blue">Secure UPI Payment</h3>
+                            <p class="text-gray-600 mt-2">Pay your school fees safely using UPI</p>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                            <div class="text-center">
+                                <div class="w-48 h-48 bg-white border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                    <div class="text-center">
+                                        <i class="fas fa-qrcode text-4xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm text-gray-500">QR Code for UPI Payment</p>
+                                    </div>
+                                </div>
+                                <div class="bg-school-blue text-white rounded-lg p-4">
+                                    <p class="font-semibold">UPI ID: school@upi</p>
+                                    <p class="text-sm mt-1">Sankardev Vidya Niketan</p>
+                                </div>
+                            </div>
+                        </div>
+                      
+                <div class="space-y-4 mb-6">
+                            <h4 class="font-semibold text-lg text-school-maroon">Payment Instructions:</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                <li>Scan the QR code or use the UPI ID above</li>
+                                <li>Enter the fee amount as per your class</li>
+                                <li>Add student name and class in remarks</li>
+                                <li>Complete the payment</li>
+                                <li>Keep the transaction ID for reference</li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-info-circle text-green-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-green-700">
+                                        <strong>Thank you for your payment!</strong> Please keep the transaction ID for your records and contact the school office for any queries.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section section-hidden">
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="font-playfair text-4xl font-bold text-center text-school-blue mb-12">Contact Us</h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="font-playfair text-2xl font-semibold text-school-maroon mb-6">Get in Touch</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-school-blue rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Address</p>
+                                    <p class="text-gray-600">Charaibahi, Assam, India</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-school-blue rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Phone</p>
+                                    <p class="text-gray-600">+91 98765 43210</p>
+                                </div>
+                            </div>
+                          <div class="flex items-center">
+                                <div class="w-10 h-10 bg-school-blue rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Phone</p>
+                                    <p class="text-gray-600">+91 98765 43210</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-school-blue rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Email</p>
+                                    <p class="text-gray-600">info@sankardevschool.edu</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-school-blue rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Office Hours</p>
+                                    <p class="text-gray-600">Mon - Fri: 8:00 AM - 4:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-school-blue to-school-maroon rounded-xl shadow-lg p-8 text-white">
+                        <h3 class="font-playfair text-2xl font-semibold mb-6">Send us a Message</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50">
+                            </div>
+                            <div>
+                                <textarea rows="4" placeholder="Your Message" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-white text-school-blue font-semibold py-3 rounded-lg hover:bg-gray-100 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+  
+   <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h3 class="font-playfair text-2xl font-semibold mb-2">Sankardev Vidya Niketan, Charaibahi</h3>
+                <p class="text-gray-400 mb-6">Nurturing knowledge, discipline, and values</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-800 pt-6">
+                    <p class="text-gray-400">&copy; 2024 Sankardev Vidya Niketan, Charaibahi. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('section-hidden');
+            document.getElementById(sectionId).classList.add('fade-in');
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+            });
+            event.target.classList.add('nav-active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+      // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileNavMenu');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const icon = menuBtn.querySelector('i');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                mobileMenu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // Mobile menu button event
+        document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+        // Initialize - show home section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            document.querySelector('.nav-link').classList.add('nav-active');
+        });
+
+        // Smooth scrolling and animations
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
